@@ -1,0 +1,42 @@
+{
+  "Version": 3,
+  "Name": "HEA 200 · N + My + Mz + Vz",
+  "Standard": "EC3-2005",
+  "Module": "Member",
+  "Profile": "HEA 200",
+  "Fy": 355,
+  "N": 420,
+  "Ly": 4,
+  "Lz": 4,
+  "Diameter": 20,
+  "Count": 4,
+  "Planes": 1,
+  "Grade": "8.8",
+  "Threaded": true,
+  "V": 0,
+  "Extra": {
+    "Mode": 4,
+    "Weld": false,
+    "Width": 100,
+    "Thickness": 10,
+    "H": 300,
+    "B": 160,
+    "Tw": 8,
+    "Tf": 12,
+    "My": 42,
+    "Mz": 6,
+    "Vz": 42,
+    "Mcr": 0,
+    "WeldFy": 235,
+    "Throat": 4,
+    "Length": 100,
+    "Filler": 510,
+    "WeldForce": 0
+  },
+  "Beam": {
+    "Method": 3,
+    "Lb": 4,
+    "Psi": 1,
+    "Vy": 0
+  }
+}

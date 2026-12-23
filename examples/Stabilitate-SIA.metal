@@ -1,0 +1,42 @@
+{
+  "Version": 3,
+  "Name": "HEB 180 · N + My + Mz + Vz",
+  "Standard": "SIA263-2013",
+  "Module": "Member",
+  "Profile": "HEB 180",
+  "Fy": 235,
+  "N": 165,
+  "Ly": 3,
+  "Lz": 3,
+  "Diameter": 20,
+  "Count": 4,
+  "Planes": 1,
+  "Grade": "8.8",
+  "Threaded": true,
+  "V": 0,
+  "Extra": {
+    "Mode": 4,
+    "Weld": false,
+    "Width": 100,
+    "Thickness": 10,
+    "H": 300,
+    "B": 160,
+    "Tw": 8,
+    "Tf": 12,
+    "My": 36,
+    "Mz": 4,
+    "Vz": 48,
+    "Mcr": 0,
+    "WeldFy": 235,
+    "Throat": 4,
+    "Length": 100,
+    "Filler": 510,
+    "WeldForce": 0
+  },
+  "Beam": {
+    "Method": 3,
+    "Lb": 3,
+    "Psi": 1,
+    "Vy": 0
+  }
+}
