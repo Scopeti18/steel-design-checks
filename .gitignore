@@ -1,0 +1,17 @@
+/build/
+/dist/
+/output/
+/tmp/
+.vs/
+*.user
+*.suo
+.env
+.env.*
+*.pfx
+*.pem
+*.key
+*.pdf
+*.exe
+*.zip
+*.metal
+!/examples/*.metal
