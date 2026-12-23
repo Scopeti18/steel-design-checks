@@ -2,6 +2,8 @@
 
 [Ghid în română](README.ro.md) · [Anleitung auf Deutsch](ANWENDUNG.md) · Windows · C# / WPF · Prototype 0.6
 
+**[Download the latest Windows release](https://github.com/Scopeti18/steel-design-checks/releases/latest)**. Choose `SteelDesignChecks-Windows.zip` for the app, examples and reports or `SteelDesignChecks.exe` for just the app. The executable is unsigned. Compare the SHA-256 hash of your download with `SHA256SUMS.txt` on the same release page.
+
 Steel Design Checks lets you inspect individual steel members, transverse stiffeners and connections on a Windows desktop. Enter the design forces and moments, choose a section and follow each check from the section drawing to a PDF report. The app works offline in Romanian and Swiss Standard German.
 
 > **Scope.** This prototype implements selected checks from first-generation Eurocode 3 and SIA 263:2013. Supply the results of your own structural analysis and load combinations. A utilisation below 100% covers only the checks shown. Have a qualified engineer independently verify the inputs, assumptions, applicable standards and results before using them in design.
@@ -40,6 +42,22 @@ powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\build.ps1 -Packa
 The script compiles the app, tests the calculations and interface, and reopens the portable package to check all 12 examples and their reports in both languages. Extract `dist\SteelDesignChecks-Windows.zip` and run `SteelDesignChecks.exe`. The executable is unsigned.
 
 For development, use `-Test` in place of `-Package` to skip packaging. The test run writes screenshots and sample reports to `build\`. Omitting both switches builds just the executable in `dist\`.
+
+## Publishing a Windows release
+
+Push the tested changes to `main` and wait for the [Windows checks](https://github.com/Scopeti18/steel-design-checks/actions/workflows/windows.yml) to pass. Use the first three components of `AssemblyVersion` in `src/App.cs` for the release tag. Keep the fourth component at zero. Update the displayed version and documentation with each new version.
+
+For example, to publish version 0.6.0 from a clean checkout of the intended commit on `main`, run the following in PowerShell. Use a fresh tag for each version.
+
+```powershell
+git fetch origin main --tags
+.\build.ps1 -Package
+.\scripts\Prepare-Release.ps1 -Tag v0.6.0
+git tag -a v0.6.0 -m "Steel Design Checks v0.6.0"
+git push origin refs/tags/v0.6.0
+```
+
+Only the new version tag starts publication. GitHub Actions rebuilds and tests that commit, checks the executable version and verifies that the commit belongs to `origin/main`. A separate job verifies the transferred files and publishes the EXE, ZIP and SHA-256 checksums. Pull requests, branch pushes and manual test runs only run the checks.
 
 ## Contributing
 

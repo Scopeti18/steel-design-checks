@@ -2,6 +2,8 @@
 
 [English overview](README.md) · [Română](README.ro.md)
 
+**[Aktuelle Windows-Version herunterladen](https://github.com/Scopeti18/steel-design-checks/releases/latest)**. Wählen Sie `SteelDesignChecks-Windows.zip` für die Anwendung mit Beispielen und PDF-Nachweisen oder `SteelDesignChecks.exe` für die Anwendung allein. Die Programmdatei ist nicht signiert. Vergleichen Sie die SHA-256-Prüfsumme mit dem Eintrag in `SHA256SUMS.txt` auf der Seite der Version.
+
 Um die Anwendung aus dem Quellcode zu erstellen, führen Sie im Projektordner in PowerShell `powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\build.ps1 -Package` aus. Entpacken Sie `dist\SteelDesignChecks-Windows.zip` und starten Sie `SteelDesignChecks.exe`.
 
 Steel Design Checks prüft einzelne Stahlstäbe und Teile von Verbindungen. Geben Sie die **Bemessungswerte der Schnittgrössen** von Hand ein. Tragwerksanalyse und Lastkombinationen bleiben ausserhalb der Anwendung.

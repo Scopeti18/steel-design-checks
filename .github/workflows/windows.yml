@@ -3,6 +3,7 @@ name: Windows build and tests
 on:
   push:
     branches: [main]
+    tags: ['v*.*.*']
   pull_request:
   workflow_dispatch:
 
@@ -13,10 +14,78 @@ jobs:
   verify:
     runs-on: windows-2025
     timeout-minutes: 15
+    outputs:
+      release_commit: ${{ steps.prepare.outputs.commit }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: 0
+
       - name: Test calculations, WPF screens and portable package
         shell: powershell
         run: .\build.ps1 -Package
+
+      - name: Verify the tag and prepare checksums for the tested files
+        if: github.event_name == 'push' && github.event.created && startsWith(github.ref, 'refs/tags/v')
+        id: prepare
+        shell: pwsh
+        run: |
+          .\scripts\Prepare-Release.ps1 -Tag $env:GITHUB_REF_NAME
+          $commit = git rev-parse HEAD
+          if ($LASTEXITCODE -ne 0) { throw 'Cannot determine the tested commit.' }
+          "commit=$commit" >> $env:GITHUB_OUTPUT
+
+      - name: Transfer the verified Windows files
+        if: steps.prepare.outputs.commit != ''
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: windows-release
+          if-no-files-found: error
+          retention-days: 7
+          path: |
+            dist/SteelDesignChecks.exe
+            dist/SteelDesignChecks-Windows.zip
+            dist/SHA256SUMS.txt
+
+  publish:
+    needs: verify
+    if: github.event_name == 'push' && github.event.created && startsWith(github.ref, 'refs/tags/v') && needs.verify.outputs.release_commit != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    concurrency: release-${{ github.ref }}
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: windows-release
+      - name: Check downloaded files
+        run: sha256sum --check --strict SHA256SUMS.txt
+      - name: Publish the tested EXE and portable ZIP
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TESTED_COMMIT: ${{ needs.verify.outputs.release_commit }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          tagged=$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_REF_NAME" --jq .sha)
+          if [[ "$tagged" != "$TESTED_COMMIT" ]]; then
+            echo "The tag has moved since the build. Publication stopped." >&2
+            exit 1
+          fi
+          cat > notes.md <<'END_NOTES'
+          **Windows desktop · Romanian and Swiss Standard German**
+
+          - **SteelDesignChecks-Windows.zip** includes the app, example projects, PDF reports and guides. Extract the archive and run `SteelDesignChecks.exe`.
+          - **SteelDesignChecks.exe** runs on its own with the embedded profile catalogue.
+          - **SHA256SUMS.txt** lists the SHA-256 digest of each download.
+
+          Requires Windows with .NET Framework 4.8. The executable is unsigned.
+
+          This prototype covers selected steel design checks. Have a qualified engineer independently verify the inputs, assumptions and results before using them in design.
+          END_NOTES
+          gh release create "$GITHUB_REF_NAME" \
+            --repo "$GITHUB_REPOSITORY" --verify-tag \
+            --title "Steel Design Checks $GITHUB_REF_NAME" --notes-file notes.md \
+            SteelDesignChecks.exe SteelDesignChecks-Windows.zip SHA256SUMS.txt

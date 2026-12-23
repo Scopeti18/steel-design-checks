@@ -2,6 +2,8 @@
 
 [English overview](README.md) · [Deutsch (Schweiz)](ANWENDUNG.md)
 
+**[Descarcă versiunea pentru Windows](https://github.com/Scopeti18/steel-design-checks/releases/latest)**. Alege `SteelDesignChecks-Windows.zip` pentru aplicație, exemple și breviare sau `SteelDesignChecks.exe` pentru aplicația separată. Executabilul este nesemnat. Compară suma SHA-256 a fișierului descărcat cu cea din `SHA256SUMS.txt` de pe pagina versiunii.
+
 Din codul sursă, deschide PowerShell în folderul proiectului și rulează `powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\build.ps1 -Package`. Extrage arhiva `dist\SteelDesignChecks-Windows.zip` și pornește `SteelDesignChecks.exe`.
 
 Aplicația lucrează local, fără server, browser sau imprimantă virtuală. Introdu manual eforturile de calcul deja determinate. Analiza structurii și generarea combinațiilor nu fac parte din aplicație. Verificările sunt preliminare și trebuie controlate independent înainte de folosirea în proiectare.
