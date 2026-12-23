@@ -1,0 +1,166 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Width="1100" Height="770" MinWidth="760" MinHeight="494"
+ Background="White" Foreground="#15334C" FontFamily="Segoe UI" FontSize="14" WindowStartupLocation="CenterOwner"
+ ShowInTaskbar="False" UseLayoutRounding="True" TextOptions.TextFormattingMode="Display">
+ <Window.Resources>
+  <Style TargetType="Button">
+   <Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="Background" Value="#087C78"/>
+   <Setter Property="Foreground" Value="White"/>
+   <Setter Property="Template">
+    <Setter.Value><ControlTemplate TargetType="Button">
+     <Border Background="{TemplateBinding Background}" CornerRadius="5" Padding="12,7">
+      <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+     </Border>
+     <ControlTemplate.Triggers>
+      <Trigger Property="IsMouseOver" Value="True"><Setter Property="Background" Value="#105C67"/></Trigger>
+      <Trigger Property="IsKeyboardFocused" Value="True"><Setter Property="Background" Value="#105C67"/></Trigger>
+      <Trigger Property="IsPressed" Value="True"><Setter Property="Opacity" Value="0.78"/></Trigger>
+     </ControlTemplate.Triggers>
+    </ControlTemplate></Setter.Value>
+   </Setter>
+  </Style>
+  <Style x:Key="SlideHit" TargetType="RepeatButton">
+   <Setter Property="Focusable" Value="False"/>
+   <Setter Property="Template">
+    <Setter.Value><ControlTemplate TargetType="RepeatButton">
+     <Grid Background="Transparent">
+      <Border Height="5" Background="{TemplateBinding Background}" CornerRadius="2.5" VerticalAlignment="Center"/>
+     </Grid>
+    </ControlTemplate></Setter.Value>
+   </Setter>
+  </Style>
+  <Style TargetType="Slider">
+   <Setter Property="Template">
+    <Setter.Value><ControlTemplate TargetType="Slider">
+     <Grid Background="Transparent" Height="30">
+      <Track Name="PART_Track" VerticalAlignment="Center">
+       <Track.DecreaseRepeatButton>
+        <RepeatButton Style="{StaticResource SlideHit}" Background="#138E87" Command="Slider.DecreaseLarge"/>
+       </Track.DecreaseRepeatButton>
+       <Track.Thumb>
+        <Thumb Width="18" Height="24" Focusable="False" Cursor="Hand">
+         <Thumb.Template>
+          <ControlTemplate TargetType="Thumb">
+           <Grid Background="Transparent">
+            <Ellipse Width="17" Height="17" Fill="White" Stroke="#087C78" StrokeThickness="2.5"/>
+            <Ellipse Width="5" Height="5" Fill="#087C78"/>
+           </Grid>
+          </ControlTemplate>
+         </Thumb.Template>
+        </Thumb>
+       </Track.Thumb>
+       <Track.IncreaseRepeatButton>
+        <RepeatButton Style="{StaticResource SlideHit}" Background="#D3E2EB" Command="Slider.IncreaseLarge"/>
+       </Track.IncreaseRepeatButton>
+      </Track>
+     </Grid>
+    </ControlTemplate></Setter.Value>
+   </Setter>
+  </Style>
+  <Style x:Key="Topic" TargetType="RadioButton">
+   <Setter Property="Foreground" Value="#324F66"/>
+   <Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="FontSize" Value="13.5"/>
+   <Setter Property="Height" Value="28"/>
+   <Setter Property="Template">
+    <Setter.Value><ControlTemplate TargetType="RadioButton">
+     <Border Name="Band" Background="Transparent" BorderThickness="3,0,0,0" BorderBrush="Transparent" Padding="16,0,3,0">
+      <ContentPresenter VerticalAlignment="Center"/>
+     </Border>
+     <ControlTemplate.Triggers>
+      <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Band" Property="Background" Value="#E5EEF5"/></Trigger>
+      <Trigger Property="IsChecked" Value="True">
+       <Setter TargetName="Band" Property="Background" Value="#DCF3EF"/>
+       <Setter TargetName="Band" Property="BorderBrush" Value="#087C78"/>
+       <Setter Property="Foreground" Value="#00645F"/>
+       <Setter Property="FontWeight" Value="SemiBold"/>
+      </Trigger>
+     </ControlTemplate.Triggers>
+    </ControlTemplate></Setter.Value>
+   </Setter>
+  </Style>
+ </Window.Resources>
+ <DockPanel Background="White">
+  <Border DockPanel.Dock="Top" Background="#132D44" Padding="20,12">
+   <DockPanel>
+    <TextBlock Name="Context" DockPanel.Dock="Right" VerticalAlignment="Center" Foreground="#D7E4F0" FontSize="13"/>
+    <StackPanel Orientation="Horizontal">
+     <Border BorderThickness="1.6" BorderBrush="#55D9C7" CornerRadius="12" Width="23" Height="23" Margin="0,0,10,0">
+      <TextBlock Text="i" FontWeight="Bold" Foreground="#55D9C7" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+     </Border>
+     <TextBlock Name="Heading" Foreground="White" FontSize="18" FontWeight="SemiBold"/>
+    </StackPanel>
+   </DockPanel>
+  </Border>
+  <Border DockPanel.Dock="Bottom" BorderThickness="0,1,0,0" BorderBrush="#D6E1EA" Background="#EFF4F8" Padding="18,9">
+   <DockPanel>
+    <Button Name="Done" DockPanel.Dock="Right" MinWidth="105" Background="#26465F"/>
+    <TextBlock Name="Disclaimer" VerticalAlignment="Center" Margin="0,0,10,0" Foreground="#405C72" FontSize="12.5" TextWrapping="Wrap"/>
+   </DockPanel>
+  </Border>
+  <Border DockPanel.Dock="Left" Background="#F6F9FC" BorderThickness="0,0,1,0" BorderBrush="#DBE5EF" Width="254">
+   <DockPanel>
+    <Grid DockPanel.Dock="Top" Margin="12,12,12,6">
+     <TextBox Name="Filter" Padding="9,6,25,6" VerticalContentAlignment="Center" Background="White" BorderBrush="#BED1DE" FontSize="13.5" BorderThickness="1" MaxLength="50"/>
+     <TextBlock Name="Placeholder" Margin="10,0" IsHitTestVisible="False" VerticalAlignment="Center" Foreground="#536F86" FontSize="13.5"/>
+     <Button Name="ClearFilter" HorizontalAlignment="Right" Margin="0,1,1,1" MinWidth="24" Visibility="Collapsed" Content="×" Background="#526D82" FontSize="15"/>
+    </Grid>
+    <TextBlock Name="NoMatch" Margin="18,12" DockPanel.Dock="Top" Visibility="Collapsed" TextWrapping="Wrap" Foreground="#526D82"/>
+   <ScrollViewer Name="MenuScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+    <StackPanel Name="Topics" Margin="0,0,0,6"/>
+   </ScrollViewer>
+   </DockPanel>
+  </Border>
+  <Grid Margin="21,14,21,13">
+   <Grid.RowDefinitions>
+    <RowDefinition Height="Auto"/><RowDefinition Height="*" MinHeight="124"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+   </Grid.RowDefinitions>
+   <StackPanel Margin="0,0,0,10">
+    <DockPanel Margin="0,0,0,9" Height="30">
+     <ComboBox Name="Example" MinWidth="176" MaxWidth="272" DockPanel.Dock="Right" Padding="8,3" FontSize="13" VerticalContentAlignment="Center" Cursor="Hand"/>
+     <TextBlock Name="Source" Foreground="#087C78" VerticalAlignment="Center" FontSize="13" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" Margin="0,0,9,0"/>
+    </DockPanel>
+    <TextBlock Name="PhenomenonTitle" FontWeight="SemiBold" FontSize="22" TextWrapping="Wrap"/>
+    <TextBlock Name="Explanation" Margin="0,4,0,0" TextWrapping="Wrap" LineHeight="20" Foreground="#405D74" MinHeight="42"/>
+   </StackPanel>
+   <Border Grid.Row="1" CornerRadius="7" Background="#F6FAFC" BorderBrush="#D6E3EC" BorderThickness="1">
+    <Viewbox Stretch="Uniform" ClipToBounds="True">
+     <Grid Name="Figure" Width="700" Height="340" ClipToBounds="True" />
+    </Viewbox>
+   </Border>
+   <Grid Grid.Row="2" Margin="0,14,0,10">
+    <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+    <Button Name="Animate" MinWidth="112" Height="34">
+     <StackPanel Orientation="Horizontal">
+      <Path Name="PlayIcon" Data="M0,0 L10,6 L0,12 Z" Fill="White" VerticalAlignment="Center" Margin="0,0,8,0"/>
+      <TextBlock Name="PlayText" FontWeight="SemiBold"/>
+     </StackPanel>
+    </Button>
+    <DockPanel Grid.Column="1" Margin="16,0">
+     <TextBlock Name="ScaleLabel" DockPanel.Dock="Left" VerticalAlignment="Center" Margin="0,0,9,0" FontSize="13" Foreground="#395A73"/>
+     <Slider Name="Amplitude" VerticalAlignment="Center" Minimum="0" Maximum="1" Value="1" SmallChange="0.05" LargeChange="0.2" IsMoveToPointEnabled="True" Cursor="Hand"/>
+    </DockPanel>
+    <CheckBox Name="Original" Grid.Column="2" IsChecked="True" VerticalAlignment="Center" VerticalContentAlignment="Center" Cursor="Hand" FontSize="13" Foreground="#395A73"/>
+   </Grid>
+   <WrapPanel Grid.Row="3" HorizontalAlignment="Center" Margin="0,1,0,3">
+    <StackPanel Name="KeyOriginal" Orientation="Horizontal" Margin="8,0">
+     <Path Stroke="#748DA4" StrokeThickness="2" StrokeDashArray="3 2" Data="M0,0 L23,0" VerticalAlignment="Center" Margin="0,0,7,0"/>
+     <TextBlock Name="LabelOriginal" FontSize="12.5" Foreground="#435D74"/>
+    </StackPanel>
+    <StackPanel Orientation="Horizontal" Margin="8,0">
+     <Path Stroke="#087C78" StrokeThickness="3" Data="M0,0 L23,0" VerticalAlignment="Center" Margin="0,0,7,0"/>
+     <TextBlock Name="LabelCurrent" FontSize="12.5" Foreground="#435D74"/>
+    </StackPanel>
+    <StackPanel Name="KeyCritical" Orientation="Horizontal" Margin="8,0" Visibility="Collapsed">
+     <Path Stroke="#BA3B28" StrokeThickness="3" Data="M0,0 L23,0" VerticalAlignment="Center" Margin="0,0,7,0"/>
+     <TextBlock Name="LabelCritical" FontSize="12.5" Foreground="#435D74"/>
+    </StackPanel>
+    <StackPanel Name="KeyActions" Orientation="Horizontal" Margin="8,0">
+     <Path Stroke="#C35623" StrokeThickness="2" Data="M0,5 L21,5 M15,0 L21,5 L15,10" VerticalAlignment="Center" Margin="0,0,7,0"/>
+     <TextBlock Name="LabelForces" FontSize="12.5" Foreground="#435D74"/>
+    </StackPanel>
+   </WrapPanel>
+  </Grid>
+ </DockPanel>
+</Window>
